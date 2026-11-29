@@ -39,3 +39,6 @@ go.work
 
 # Pinned linter binary, built by `make lint` from tools/lint.
 /.bin/
+
+# codegraph
+.codegraph/
