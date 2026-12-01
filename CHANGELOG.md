@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [v0.37.0] - 2026-12-01
+
+### Changed
+
+- **Bump go-glyph v1.30.0 to v1.31.0 and go-gui v0.100.1 to v0.101.0 (#124).**
+  Dependency update. CI workflows pin the new versions.
+
 ## [v0.36.0] - 2026-11-27
 
 ### Changed
