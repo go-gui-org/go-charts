@@ -183,9 +183,9 @@ func handleZoomScroll(
 
 	factor := math.Pow(DefaultZoomFactor, float64(dy))
 
-	// Mouse position relative to canvas.
-	mx := e.MouseX - l.Shape.X
-	my := e.MouseY - l.Shape.Y
+	// OnMouseScroll coordinates are already relative to the canvas.
+	mx := e.MouseX
+	my := e.MouseY
 
 	if zoomX && pa.XAxis != nil {
 		curX := pa.XAxis.Invert(mx, pa.Left, pa.Right)
