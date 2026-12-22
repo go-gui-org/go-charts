@@ -109,8 +109,8 @@ func (hv *heatmapView) internalClick(ctx gui.EventCtx) {
 
 func (hv *heatmapView) internalHover(ctx gui.EventCtx) {
 	ctx.Consume()
-	hv.hoverPx = ctx.Event.MouseX - ctx.Layout.Shape.X
-	hv.hoverPy = ctx.Event.MouseY - ctx.Layout.Shape.Y
+	hv.hoverPx = ctx.Event.MouseX
+	hv.hoverPy = ctx.Event.MouseY
 	hv.hovering = true
 	saveHover(ctx.Window, ctx.Layout, hv.cfg.ID, true, hv.hoverPx, hv.hoverPy)
 	row, col, ok := hv.hitTest(hv.hoverPx, hv.hoverPy)

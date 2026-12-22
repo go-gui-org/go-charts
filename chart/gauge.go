@@ -373,8 +373,8 @@ func labelCentre(cx, cy, r, cosA, sinA, tw, fh float32) (x, y float32) {
 
 func (gv *gaugeView) internalHover(ctx gui.EventCtx) {
 	ctx.Consume()
-	gv.hoverPx = ctx.Event.MouseX - ctx.Layout.Shape.X
-	gv.hoverPy = ctx.Event.MouseY - ctx.Layout.Shape.Y
+	gv.hoverPx = ctx.Event.MouseX
+	gv.hoverPy = ctx.Event.MouseY
 	gv.hovering = true
 	saveHover(ctx.Window, ctx.Layout, gv.cfg.ID, true, gv.hoverPx, gv.hoverPy)
 	if gv.outerR > 0 && gv.gaugeHitTest(gv.hoverPx, gv.hoverPy) {

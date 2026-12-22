@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING: `OnHover` and `OnMouseLeave` coordinates are chart-local (#127).**
+  go-gui v0.102.0 gives these two callbacks shape-local pointer coordinates. In
+  a chart's `OnHover` and `OnMouseLeave`, `ctx.Event.MouseX` and `MouseY` are
+  now relative to the chart, as in `OnClick`. Delete any `- ctx.Layout.Shape.X`
+  and `- ctx.Layout.Shape.Y` in these handlers. The built-in tooltips and hover
+  highlights are adjusted to match.
+- **Bump go-gui v0.101.0 to v0.102.0 (#127).** CI workflows pin the new version.
+
 ## [v0.37.0] - 2026-12-01
 
 ### Changed

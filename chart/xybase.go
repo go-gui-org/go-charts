@@ -135,8 +135,8 @@ func (xb *xyBase) internalHover(ctx gui.EventCtx) {
 		return
 	}
 	ctx.Consume()
-	xb.hoverPx = ctx.Event.MouseX - ctx.Layout.Shape.X
-	xb.hoverPy = ctx.Event.MouseY - ctx.Layout.Shape.Y
+	xb.hoverPx = ctx.Event.MouseX
+	xb.hoverPy = ctx.Event.MouseY
 	xb.hovering = true
 	saveHover(ctx.Window, ctx.Layout, xb.base.ID, true, xb.hoverPx, xb.hoverPy)
 	if legendHitTest(xb.lastLB, xb.hoverPx, xb.hoverPy) >= 0 {

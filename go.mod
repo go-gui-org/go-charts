@@ -4,7 +4,7 @@ go 1.26.4
 
 require (
 	github.com/go-gui-org/go-glyph v1.31.0
-	github.com/go-gui-org/go-gui v0.101.0
+	github.com/go-gui-org/go-gui v0.102.0
 )
 
 require (
