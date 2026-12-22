@@ -20,8 +20,10 @@ type BaseCfg struct {
 	Width  float32
 	Height float32
 
-	Theme        *theme.Theme
-	OnClick      func(gui.EventCtx)
+	Theme   *theme.Theme
+	OnClick func(gui.EventCtx)
+	// OnHover and OnMouseLeave run with ctx.Event.MouseX and MouseY relative to the
+	// chart, as in OnClick.
 	OnHover      func(gui.EventCtx)
 	OnMouseLeave func(gui.EventCtx)
 

@@ -110,8 +110,8 @@ func (fv *funnelView) internalClick(ctx gui.EventCtx) {
 
 func (fv *funnelView) internalHover(ctx gui.EventCtx) {
 	ctx.Consume()
-	fv.hoverPx = ctx.Event.MouseX - ctx.Layout.Shape.X
-	fv.hoverPy = ctx.Event.MouseY - ctx.Layout.Shape.Y
+	fv.hoverPx = ctx.Event.MouseX
+	fv.hoverPy = ctx.Event.MouseY
 	fv.hovering = true
 	saveHover(ctx.Window, ctx.Layout, fv.cfg.ID, true, fv.hoverPx, fv.hoverPy)
 	_, ok := fv.hitTest(fv.hoverPx, fv.hoverPy)

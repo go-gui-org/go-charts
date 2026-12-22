@@ -127,8 +127,8 @@ func (rv *radarView) internalClick(ctx gui.EventCtx) {
 
 func (rv *radarView) internalHover(ctx gui.EventCtx) {
 	ctx.Consume()
-	rv.hoverPx = ctx.Event.MouseX - ctx.Layout.Shape.X
-	rv.hoverPy = ctx.Event.MouseY - ctx.Layout.Shape.Y
+	rv.hoverPx = ctx.Event.MouseX
+	rv.hoverPy = ctx.Event.MouseY
 	rv.hovering = true
 	saveHover(ctx.Window, ctx.Layout, rv.cfg.ID, true, rv.hoverPx, rv.hoverPy)
 	if legendHitTest(rv.lastLB, rv.hoverPx, rv.hoverPy) >= 0 {

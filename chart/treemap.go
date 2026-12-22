@@ -114,8 +114,8 @@ func (tv *treemapView) internalClick(ctx gui.EventCtx) {
 
 func (tv *treemapView) internalHover(ctx gui.EventCtx) {
 	ctx.Consume()
-	tv.hoverPx = ctx.Event.MouseX - ctx.Layout.Shape.X
-	tv.hoverPy = ctx.Event.MouseY - ctx.Layout.Shape.Y
+	tv.hoverPx = ctx.Event.MouseX
+	tv.hoverPy = ctx.Event.MouseY
 	tv.hovering = true
 	saveHover(ctx.Window, ctx.Layout, tv.cfg.ID, true, tv.hoverPx, tv.hoverPy)
 	idx, ok := tv.hitTest(tv.hoverPx, tv.hoverPy)

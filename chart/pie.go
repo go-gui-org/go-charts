@@ -103,8 +103,8 @@ func (pv *pieView) internalClick(ctx gui.EventCtx) {
 
 func (pv *pieView) internalHover(ctx gui.EventCtx) {
 	ctx.Consume()
-	pv.hoverPx = ctx.Event.MouseX - ctx.Layout.Shape.X
-	pv.hoverPy = ctx.Event.MouseY - ctx.Layout.Shape.Y
+	pv.hoverPx = ctx.Event.MouseX
+	pv.hoverPy = ctx.Event.MouseY
 	pv.hovering = true
 	saveHover(ctx.Window, ctx.Layout, pv.cfg.ID, true, pv.hoverPx, pv.hoverPy)
 	if legendHitTest(pv.lastLB, pv.hoverPx, pv.hoverPy) >= 0 {

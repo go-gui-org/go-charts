@@ -132,8 +132,8 @@ func (sv *sankeyView) internalClick(ctx gui.EventCtx) {
 
 func (sv *sankeyView) internalHover(ctx gui.EventCtx) {
 	ctx.Consume()
-	sv.hoverPx = ctx.Event.MouseX - ctx.Layout.Shape.X
-	sv.hoverPy = ctx.Event.MouseY - ctx.Layout.Shape.Y
+	sv.hoverPx = ctx.Event.MouseX
+	sv.hoverPy = ctx.Event.MouseY
 	sv.hovering = true
 	saveHover(ctx.Window, ctx.Layout, sv.cfg.ID, true, sv.hoverPx, sv.hoverPy)
 	_, _, ok := sv.hitTest(sv.hoverPx, sv.hoverPy)
