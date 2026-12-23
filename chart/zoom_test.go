@@ -1077,3 +1077,26 @@ func BenchmarkClipConvexToRect(b *testing.B) {
 	}
 	_ = fmt.Sprintf("%v %v", sa, sb) // prevent optimization
 }
+
+// Scroll coordinates arrive relative to the chart, so the chart's own position
+// in the window must not move the zoom anchor.
+func TestHandleZoomScrollAnchorsAtCursorOnOffsetChart(t *testing.T) {
+	t.Parallel()
+	w := &gui.Window{}
+	l := &gui.Layout{Shape: &gui.Shape{X: 150, Y: 75}}
+
+	// The middle of the plot area of testPA, so the zoom must stay centred.
+	e := &gui.Event{
+		MouseX: 250, MouseY: 120, ScrollY: 1,
+		Modifiers: gui.ModCtrl,
+	}
+	handleZoomScroll(w, l, e, "zs-offset", testPA(), true, true)
+
+	zs, _ := loadZoomState(w, "zs-offset")
+	if got := (zs.XMin + zs.XMax) / 2; math.Abs(got-50) > 1e-6 {
+		t.Errorf("x centre = %g, want 50", got)
+	}
+	if got := (zs.YMin + zs.YMax) / 2; math.Abs(got-50) > 1e-6 {
+		t.Errorf("y centre = %g, want 50", got)
+	}
+}

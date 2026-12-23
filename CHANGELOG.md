@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [v0.38.0] - 2026-12-22
+
 ### Changed
 
 - **BREAKING: `OnHover` and `OnMouseLeave` coordinates are chart-local (#127).**
@@ -11,6 +13,13 @@
   and `- ctx.Layout.Shape.Y` in these handlers. The built-in tooltips and hover
   highlights are adjusted to match.
 - **Bump go-gui v0.101.0 to v0.102.0 (#127).** CI workflows pin the new version.
+
+### Fixed
+
+- **Wheel zoom stays centred on the pointer.** A chart that was not at the
+  top-left corner of its window zoomed around the wrong point, because the
+  chart's position was subtracted from coordinates that were already relative to
+  the chart.
 
 ## [v0.37.0] - 2026-12-01
 
