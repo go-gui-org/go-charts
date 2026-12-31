@@ -13,7 +13,7 @@ const (
 const catalogWidth float32 = 250
 
 func runShowcase() {
-	gui.SetTheme(gui.ThemeDark.WithBorders(true))
+	gui.SetTheme(gui.ThemeDark)
 
 	w := gui.NewWindow(gui.WindowCfg{
 		State:  newShowcaseApp(),
