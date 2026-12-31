@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [v0.39.0] - 2026-12-31
+
+### Changed
+
+- **Bump go-gui v0.102.0 to v0.103.0 and go-glyph v1.31.0 to v1.33.0 (#129).**
+  go-gui v0.103.0 has breaking changes, so read its changelog before you
+  upgrade. For example, `Theme.WithBorders` is removed. The examples no longer
+  call it. CI workflows pin the new versions.
+
 ## [v0.38.0] - 2026-12-22
 
 ### Changed
